@@ -1004,7 +1004,10 @@ LoadTileBlockMap::
 	ldh [hEastWestConnectedMapWidth], a
 	call LoadEastWestConnectionsTileMap
 .done
-	ret
+	ld a, [wObtainedBadges]
+	bit BIT_CASCADEBADGE, a
+	ret z
+	farjp ClearMapCutTrees
 
 LoadNorthSouthConnectionsTileMap::
 	ld c, MAP_BORDER

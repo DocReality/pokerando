@@ -251,4 +251,52 @@ ReplaceTreeTileBlock:
 	ld [hl], a
 	ret
 
+; Clear tree blocks in the loaded map, including its connected-map borders.
+ClearMapCutTrees::
+	ld a, [wCurMapTileset]
+	and a ; OVERWORLD
+	ld de, OverworldCutTreeBlocks
+	ld b, (OverworldCutTreeBlocksEnd - OverworldCutTreeBlocks) / 2
+	jr z, .start
+	cp GYM
+	ret nz
+	ld de, GymCutTreeBlocks
+	ld b, (GymCutTreeBlocksEnd - GymCutTreeBlocks) / 2
+.start
+	ld hl, wOverworldMap
+.nextBlock
+	ld a, [hl]
+	; All Cut trees have block IDs in this range.
+	cp $32
+	jr c, .advance
+	cp $61
+	jr nc, .advance
+	push de
+	push bc
+	ld c, a
+.findTree
+	ld a, [de]
+	inc de
+	cp c
+	jr z, .clearTree
+	inc de
+	dec b
+	jr nz, .findTree
+	jr .restore
+.clearTree
+	ld a, [de]
+	ld [hl], a
+.restore
+	pop bc
+	pop de
+.advance
+	inc hl
+	ld a, h
+	cp HIGH(wOverworldMapEnd)
+	jr nz, .nextBlock
+	ld a, l
+	cp LOW(wOverworldMapEnd)
+	jr nz, .nextBlock
+	ret
+
 INCLUDE "data/tilesets/cut_tree_blocks.asm"

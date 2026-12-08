@@ -1,4 +1,8 @@
 MtMoonB2F_Script:
+	ld hl, wCurrentMapScriptFlags
+	bit BIT_CUR_MAP_LOADED_1, [hl]
+	res BIT_CUR_MAP_LOADED_1, [hl]
+	call nz, .openFossilPassage
 	call EnableAutoTextBoxDrawing
 	ld hl, MtMoon3TrainerHeaders
 	ld de, MtMoonB2F_ScriptPointers
@@ -17,6 +21,15 @@ MtMoonB2F_Script:
 	ld hl, wStatusFlags4
 	res BIT_NO_BATTLES, [hl]
 	ret
+
+.openFossilPassage
+	CheckEvent EVENT_GOT_POKEDEX
+	ret z
+	; Open a path beside the fossils so the player can still choose either one.
+	ld a, $19
+	ld [wNewTileBlockID], a
+	lb bc, 2, 5
+	predef_jump ReplaceTileBlock
 
 MtMoonB2FFossilAreaCoords:
 	dbmapcoord 11,  5

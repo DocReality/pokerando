@@ -84,6 +84,8 @@ Route16Gate1FPlayerMovingRightScript:
 	ret
 
 Route16Gate1FIsBicycleInBagScript:
+	CheckEvent EVENT_GOT_POKEDEX
+	ret nz
 	ld b, BICYCLE
 	jp IsItemInBag
 

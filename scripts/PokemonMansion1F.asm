@@ -34,6 +34,8 @@ Mansion1CheckReplaceSwitchDoorBlocks:
 	jp Mansion1LoadEmptyFloorTileBlock
 
 Mansion1LoadHorizontalGateBlock:
+	CheckEvent EVENT_GOT_POKEDEX
+	jr nz, Mansion1LoadEmptyFloorTileBlock
 	ld a, $2d
 	ld [wNewTileBlockID], a
 	jr Mansion1ReplaceBlock

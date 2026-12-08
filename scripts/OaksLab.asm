@@ -598,6 +598,7 @@ OaksLabOakGivesPokedexScript:
 	ldh [hTextID], a
 	call DisplayTextID
 	SetEvent EVENT_GOT_POKEDEX
+	farcall OpenKantoGates
 	SetEvent EVENT_OAK_GOT_PARCEL
 	ld a, TOGGLE_LYING_OLD_MAN
 	ld [wToggleableObjectIndex], a

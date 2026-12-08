@@ -66,9 +66,12 @@ RocketHideoutElevator_TextPointers:
 
 RocketHideoutElevatorText:
 	text_asm
+	CheckEvent EVENT_GOT_POKEDEX
+	jr nz, .useElevator
 	ld b, LIFT_KEY
 	call IsItemInBag
 	jr z, .no_key
+.useElevator
 	call RocketHideoutElevatorScript
 	ld hl, RocketHideoutElevatorWarpMaps
 	predef DisplayElevatorFloorMenu

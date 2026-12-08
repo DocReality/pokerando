@@ -22,8 +22,7 @@ Route8GateMovePlayerRightScript:
 	ret
 
 Route8GateDefaultScript:
-	ld a, [wStatusFlags1]
-	bit BIT_SAFFRON_GATES_OPEN, a
+	CheckEvent EVENT_GOT_POKEDEX
 	ret nz
 	ld hl, .PlayerInCoordsArray
 	call ArePlayerCoordsInArray

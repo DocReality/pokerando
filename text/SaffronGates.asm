@@ -3,8 +3,8 @@ _SaffronGateGuardRoadClosedText::
 	line "to SAFFRON CITY"
 	cont "is closed."
 
-	para "Try ROCK TUNNEL"
-	line "to LAVENDER TOWN."
+	para "Come back with"
+	line "a #DEX."
 	done
 
 _SaffronGateGuardWelcomeText::

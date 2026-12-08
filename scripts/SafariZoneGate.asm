@@ -146,8 +146,16 @@ SafariZoneGateSafariZoneWorker1Text:
 	text_end
 
 SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText:
-	text_far _SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText
 	text_asm
+	CheckEvent EVENT_GOT_POKEDEX
+	jr nz, .admit
+	ld hl, .offer
+	call PrintText
+	jr .paidEntry
+.offer
+	text_far _SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText
+	text_end
+.paidEntry
 	ld a, MONEY_BOX
 	ld [wTextBoxID], a
 	call DisplayTextBoxID
@@ -183,6 +191,7 @@ SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText:
 	call DisplayTextBoxID
 	ld hl, .MakePaymentText
 	call PrintText
+.admit
 	ld a, 30
 	ld [wNumSafariBalls], a
 	ld a, HIGH(502)

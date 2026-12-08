@@ -17,8 +17,7 @@ Route5GateMovePlayerUpScript:
 	jp StartSimulatingJoypadStates
 
 Route5GateDefaultScript:
-	ld a, [wStatusFlags1]
-	bit BIT_SAFFRON_GATES_OPEN, a
+	CheckEvent EVENT_GOT_POKEDEX
 	ret nz
 	ld hl, .PlayerInCoordsArray
 	call ArePlayerCoordsInArray
@@ -57,8 +56,7 @@ Route5Gate_TextPointers:
 
 SaffronGateGuardText:
 	text_asm
-	ld a, [wStatusFlags1]
-	bit BIT_SAFFRON_GATES_OPEN, a
+	CheckEvent EVENT_GOT_POKEDEX
 	ld hl, SaffronGateGuardRoadClosedText
 	jr z, .print
 	ld hl, SaffronGateGuardWelcomeText

@@ -231,12 +231,15 @@ PokemonTower7FMrFujiText:
 	ld a, TOGGLE_MR_FUJIS_HOUSE_MR_FUJI
 	ld [wToggleableObjectIndex], a
 	predef ShowObject
+	CheckEvent EVENT_BEAT_SILPH_CO_GIOVANNI
+	jr nz, .warpHome
 	ld a, TOGGLE_SAFFRON_CITY_E
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 	ld a, TOGGLE_SAFFRON_CITY_F
 	ld [wToggleableObjectIndex], a
 	predef ShowObject
+	.warpHome
 	ld a, SCRIPT_POKEMONTOWER7F_WARP_TO_MR_FUJI_HOUSE
 	ld [wPokemonTower7FCurScript], a
 	ld [wCurMapScript], a

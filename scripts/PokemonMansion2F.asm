@@ -38,6 +38,10 @@ Mansion2CheckReplaceSwitchDoorBlocks:
 	ret
 
 Mansion2ReplaceBlock:
+	CheckEventHL EVENT_GOT_POKEDEX
+	jr z, .replace
+	ld a, $e ; open floor
+.replace
 	ld [wNewTileBlockID], a
 	predef_jump ReplaceTileBlock
 

@@ -14,6 +14,8 @@ CinnabarIsland_ScriptPointers:
 	dw_const CinnabarIslandPlayerMovingScript, SCRIPT_CINNABARISLAND_PLAYER_MOVING
 
 CinnabarIslandDefaultScript:
+	CheckEvent EVENT_GOT_POKEDEX
+	ret nz
 	ld b, SECRET_KEY
 	call IsItemInBag
 	ret nz

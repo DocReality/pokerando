@@ -326,6 +326,7 @@ StartNewGameDebug:
 ; enter map after using a special warp or loading the game from the main menu
 SpecialEnterMap::
 	call SetSolvedFieldObstacles
+	call OpenKantoGates
 	xor a
 	ld [wMapPalOffset], a
 	ldh [hJoyPressed], a
@@ -376,6 +377,37 @@ SetSolvedFieldObstacles:
 	show_field_object TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_4
 	show_field_object TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_1
 	show_field_object TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_2
+	ret
+
+; Apply access flags on receiving the Pokédex and when continuing an older save.
+; Leave badge, trainer victory, and League checkpoint flags to their own scripts.
+OpenKantoGates::
+	CheckEvent EVENT_GOT_POKEDEX
+	ret z
+	SetEvent EVENT_VIRIDIAN_GYM_OPEN
+	SetEvent EVENT_2ND_LOCK_OPENED
+	SetEventRange EVENT_CINNABAR_GYM_GATE0_UNLOCKED, EVENT_CINNABAR_GYM_GATE6_UNLOCKED
+	SetEvent EVENT_FOUND_ROCKET_HIDEOUT
+	SetEvent EVENT_ENTERED_ROCKET_HIDEOUT
+	SetEvent EVENT_ROCKET_HIDEOUT_4_DOOR_UNLOCKED
+	SetEventRange EVENT_SILPH_CO_2_UNLOCKED_DOOR1, EVENT_SILPH_CO_2_UNLOCKED_DOOR2
+	SetEventRange EVENT_SILPH_CO_3_UNLOCKED_DOOR1, EVENT_SILPH_CO_3_UNLOCKED_DOOR2
+	SetEventRange EVENT_SILPH_CO_4_UNLOCKED_DOOR1, EVENT_SILPH_CO_4_UNLOCKED_DOOR2
+	SetEventRange EVENT_SILPH_CO_5_UNLOCKED_DOOR1, EVENT_SILPH_CO_5_UNLOCKED_DOOR3
+	SetEvent EVENT_SILPH_CO_6_UNLOCKED_DOOR
+	SetEventRange EVENT_SILPH_CO_7_UNLOCKED_DOOR1, EVENT_SILPH_CO_7_UNLOCKED_DOOR3
+	SetEvent EVENT_SILPH_CO_8_UNLOCKED_DOOR
+	SetEventRange EVENT_SILPH_CO_9_UNLOCKED_DOOR1, EVENT_SILPH_CO_9_UNLOCKED_DOOR4
+	SetEvent EVENT_SILPH_CO_10_UNLOCKED_DOOR
+	SetEvent EVENT_SILPH_CO_11_UNLOCKED_DOOR
+	show_field_object TOGGLE_CERULEAN_GUARD_1
+	hide_field_object TOGGLE_CERULEAN_GUARD_2
+	hide_field_object TOGGLE_CERULEAN_CAVE_GUY
+	; Rockets standing in the doorways of Copycat, the Gym, the bird house, and Silph.
+	hide_field_object TOGGLE_SAFFRON_CITY_1
+	hide_field_object TOGGLE_SAFFRON_CITY_3
+	hide_field_object TOGGLE_SAFFRON_CITY_4
+	hide_field_object TOGGLE_SAFFRON_CITY_E
 	ret
 
 ContinueText:

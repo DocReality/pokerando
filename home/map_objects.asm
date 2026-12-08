@@ -58,6 +58,13 @@ StartSimulatingJoypadStates::
 	set BIT_SCRIPTED_MOVEMENT_STATE, [hl]
 	ret
 
+; Return NZ and nonzero B when wild Tower ghosts can be identified.
+CanIdentifyTowerGhosts::
+	CheckEvent EVENT_GOT_POKEDEX
+	ld b, 1
+	ret nz
+	ld b, SILPH_SCOPE
+	; fall through
 IsItemInBag::
 ; given an item_id in b
 ; set zero flag if item isn't in player's bag

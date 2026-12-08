@@ -667,8 +667,7 @@ ItemUseBicycle:
 
 TryShorelineSurf::
 	; The overworld already checked for objects and recorded the facing tile.
-	ld a, [wObtainedBadges]
-	bit BIT_SOULBADGE, a
+	CheckEvent EVENT_GOT_POKEDEX
 	ret z
 	ld a, [wWalkBikeSurfState]
 	cp 2

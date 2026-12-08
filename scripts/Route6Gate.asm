@@ -11,8 +11,7 @@ Route6Gate_ScriptPointers:
 	dw_const Route6GatePlayerMovingScript, SCRIPT_ROUTE6GATE_PLAYER_MOVING
 
 Route6GateDefaultScript:
-	ld a, [wStatusFlags1]
-	bit BIT_SAFFRON_GATES_OPEN, a
+	CheckEvent EVENT_GOT_POKEDEX
 	ret nz
 	ld hl, .PlayerInCoordsArray
 	call ArePlayerCoordsInArray

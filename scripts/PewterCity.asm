@@ -22,6 +22,8 @@ PewterCityDefaultScript:
 	ret
 
 PewterCityCheckPlayerLeavingEastScript:
+	CheckEvent EVENT_GOT_POKEDEX
+	ret nz
 	CheckEvent EVENT_BEAT_BROCK
 	ret nz
 IF DEF(_DEBUG)

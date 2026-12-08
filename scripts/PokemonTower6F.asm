@@ -23,6 +23,8 @@ PokemonTower6F_ScriptPointers:
 	dw_const PokemonTower6FMarowakBattleScript,     SCRIPT_POKEMONTOWER6F_MAROWAK_BATTLE
 
 PokemonTower6FDefaultScript:
+	CheckEvent EVENT_GOT_POKEDEX
+	jp nz, CheckFightingMapTrainers
 	CheckEvent EVENT_BEAT_GHOST_MAROWAK
 	jp nz, CheckFightingMapTrainers
 	ld hl, PokemonTower6FMarowakCoords

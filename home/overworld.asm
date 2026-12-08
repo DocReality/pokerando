@@ -524,15 +524,6 @@ WarpFound2::
 	res BIT_EXITING_DOOR, [hl]
 	jr .done
 .goBackOutside
-	ld a, [wCurMap]
-	cp ROCK_TUNNEL_1F
-	jr nz, .returnToLastMap
-	ld a, [wDestinationWarpID]
-	cp 3 - 1 ; Route 10's Lavender-side cave mouth
-	jr nz, .returnToLastMap
-	ld hl, wStatusFlags1
-	set BIT_SAFFRON_GATES_OPEN, [hl]
-.returnToLastMap
 	ld a, [wLastMap]
 	ld [wCurMap], a
 	call PlayMapChangeSound
@@ -1013,10 +1004,7 @@ LoadTileBlockMap::
 	ldh [hEastWestConnectedMapWidth], a
 	call LoadEastWestConnectionsTileMap
 .done
-	ld a, [wObtainedBadges]
-	bit BIT_CASCADEBADGE, a
-	ret z
-	farjp ClearMapCutTrees
+	ret
 
 LoadNorthSouthConnectionsTileMap::
 	ld c, MAP_BORDER

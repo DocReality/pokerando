@@ -13,6 +13,8 @@ Museum1F_ScriptPointers:
 	dw_const Museum1FNoopScript,    SCRIPT_MUSEUM1F_NOOP
 
 Museum1FDefaultScript:
+	CheckEvent EVENT_GOT_POKEDEX
+	ret nz
 	ld a, [wYCoord]
 	cp 4
 	ret nz
@@ -56,12 +58,16 @@ Museum1FScientist1Text:
 	cp 12
 	jp z, .behind_counter
 .not_behind_counter
+	CheckEvent EVENT_GOT_POKEDEX
+	jr nz, .already_bought_ticket
 	CheckEvent EVENT_BOUGHT_MUSEUM_TICKET
 	jr nz, .already_bought_ticket
 	ld hl, .GoToOtherSideText
 	call PrintText
 	jp .done
 .check_ticket
+	CheckEvent EVENT_GOT_POKEDEX
+	jr nz, .already_bought_ticket
 	CheckEvent EVENT_BOUGHT_MUSEUM_TICKET
 	jr z, .no_ticket
 .already_bought_ticket

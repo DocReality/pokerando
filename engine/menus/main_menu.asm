@@ -325,7 +325,9 @@ StartNewGameDebug:
 
 ; enter map after using a special warp or loading the game from the main menu
 SpecialEnterMap::
+	call SetSolvedFieldObstacles
 	xor a
+	ld [wMapPalOffset], a
 	ldh [hJoyPressed], a
 	ldh [hJoyHeld], a
 	ldh [hJoyFiltered], a
@@ -339,6 +341,42 @@ SpecialEnterMap::
 	and a
 	ret nz
 	jp EnterMap
+
+MACRO hide_field_object
+	ld hl, wToggleableObjectFlags + (\1 / 8)
+	set \1 % 8, [hl]
+ENDM
+
+MACRO show_field_object
+	ld hl, wToggleableObjectFlags + (\1 / 8)
+	res \1 % 8, [hl]
+ENDM
+
+SetSolvedFieldObstacles:
+	SetEvents EVENT_SEAFOAM1_BOULDER1_DOWN_HOLE, EVENT_SEAFOAM1_BOULDER2_DOWN_HOLE
+	SetEvents EVENT_SEAFOAM2_BOULDER1_DOWN_HOLE, EVENT_SEAFOAM2_BOULDER2_DOWN_HOLE
+	SetEvents EVENT_SEAFOAM3_BOULDER1_DOWN_HOLE, EVENT_SEAFOAM3_BOULDER2_DOWN_HOLE
+	SetEvents EVENT_SEAFOAM4_BOULDER1_DOWN_HOLE, EVENT_SEAFOAM4_BOULDER2_DOWN_HOLE
+	SetEvent EVENT_BEAT_ROUTE12_SNORLAX
+	SetEvent EVENT_BEAT_ROUTE16_SNORLAX
+	; A set toggle bit hides the object. Keep only the boulders at their destinations.
+	hide_field_object TOGGLE_ROUTE_12_SNORLAX
+	hide_field_object TOGGLE_ROUTE_16_SNORLAX
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_1F_BOULDER_1
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_1F_BOULDER_2
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_B1F_BOULDER_1
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_B1F_BOULDER_2
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_1
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_B2F_BOULDER_2
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_1
+	hide_field_object TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_2
+	show_field_object TOGGLE_VICTORY_ROAD_2F_BOULDER
+	show_field_object TOGGLE_VICTORY_ROAD_3F_BOULDER
+	show_field_object TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_3
+	show_field_object TOGGLE_SEAFOAM_ISLANDS_B3F_BOULDER_4
+	show_field_object TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_1
+	show_field_object TOGGLE_SEAFOAM_ISLANDS_B4F_BOULDER_2
+	ret
 
 ContinueText:
 	db "CONTINUE"

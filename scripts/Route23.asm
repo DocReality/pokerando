@@ -1,23 +1,8 @@
 Route23_Script:
-	call Route23SetVictoryRoadBoulders
 	call EnableAutoTextBoxDrawing
 	ld hl, Route23_ScriptPointers
 	ld a, [wRoute23CurScript]
 	jp CallFunctionInTable
-
-Route23SetVictoryRoadBoulders:
-	ld hl, wCurrentMapScriptFlags
-	bit BIT_CUR_MAP_LOADED_2, [hl]
-	res BIT_CUR_MAP_LOADED_2, [hl]
-	ret z
-	ResetEvents EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH1, EVENT_VICTORY_ROAD_2_BOULDER_ON_SWITCH2
-	ResetEvents EVENT_VICTORY_ROAD_3_BOULDER_ON_SWITCH1, EVENT_VICTORY_ROAD_3_BOULDER_ON_SWITCH2
-	ld a, TOGGLE_VICTORY_ROAD_3F_BOULDER
-	ld [wToggleableObjectIndex], a
-	predef ShowObject
-	ld a, TOGGLE_VICTORY_ROAD_2F_BOULDER
-	ld [wToggleableObjectIndex], a
-	predef_jump HideObject
 
 Route23_ScriptPointers:
 	def_script_pointers

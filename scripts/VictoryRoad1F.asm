@@ -1,8 +1,4 @@
 VictoryRoad1F_Script:
-	ld hl, wCurrentMapScriptFlags
-	bit BIT_CUR_MAP_LOADED_1, [hl]
-	res BIT_CUR_MAP_LOADED_1, [hl]
-	call nz, .next
 	call EnableAutoTextBoxDrawing
 	ld hl, VictoryRoad1TrainerHeaders
 	ld de, VictoryRoad1F_ScriptPointers
@@ -10,34 +6,12 @@ VictoryRoad1F_Script:
 	call ExecuteCurMapScriptInTable
 	ld [wVictoryRoad1FCurScript], a
 	ret
-.next
-	CheckEvent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
-	ret z
-	ld a, $1d
-	ld [wNewTileBlockID], a
-	lb bc, 6, 4
-	predef_jump ReplaceTileBlock
 
 VictoryRoad1F_ScriptPointers:
 	def_script_pointers
-	dw_const VictoryRoad1FDefaultScript,            SCRIPT_VICTORYROAD1F_DEFAULT
+	dw_const CheckFightingMapTrainers,            SCRIPT_VICTORYROAD1F_DEFAULT
 	dw_const DisplayEnemyTrainerTextAndStartBattle, SCRIPT_VICTORYROAD1F_START_BATTLE
 	dw_const EndTrainerBattle,                      SCRIPT_VICTORYROAD1F_END_BATTLE
-
-VictoryRoad1FDefaultScript:
-	CheckEvent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
-	jp nz, CheckFightingMapTrainers
-	ld hl, .SwitchCoords
-	call CheckBoulderCoords
-	jp nc, CheckFightingMapTrainers
-	ld hl, wCurrentMapScriptFlags
-	set BIT_CUR_MAP_LOADED_1, [hl]
-	SetEvent EVENT_VICTORY_ROAD_1_BOULDER_ON_SWITCH
-	ret
-
-.SwitchCoords:
-	dbmapcoord 17, 13
-	db -1 ; end
 
 VictoryRoad1F_TextPointers:
 	def_text_pointers
@@ -46,8 +20,6 @@ VictoryRoad1F_TextPointers:
 	dw_const PickUpItemText,                TEXT_VICTORYROAD1F_TM_SKY_ATTACK
 	dw_const PickUpItemText,                TEXT_VICTORYROAD1F_RARE_CANDY
 	dw_const BoulderText,                   TEXT_VICTORYROAD1F_BOULDER1
-	dw_const BoulderText,                   TEXT_VICTORYROAD1F_BOULDER2
-	dw_const BoulderText,                   TEXT_VICTORYROAD1F_BOULDER3
 
 VictoryRoad1TrainerHeaders:
 	def_trainers

@@ -8,7 +8,7 @@ Route16WildMons:
 	db 18, DODUO
 	db 22, DODUO
 	db 22, RATTATA
-	db 23, RATICATE
+	db 30, SNORLAX
 	db 25, RATICATE
 	end_grass_wildmons
 

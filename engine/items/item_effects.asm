@@ -665,25 +665,52 @@ ItemUseBicycle:
 .printText
 	jp PrintText
 
+TryShorelineSurf::
+	; The overworld already checked for objects and recorded the facing tile.
+	ld a, [wObtainedBadges]
+	bit BIT_SOULBADGE, a
+	ret z
+	ld a, [wWalkBikeSurfState]
+	cp 2
+	ret z
+	ld a, [wMiscFlags]
+	and (1 << BIT_TURNING) | (1 << BIT_SEEN_BY_TRAINER)
+	ret nz
+	lda_coord 8, 9
+	ld [wTilePlayerStandingOn], a
+	call CanBoardSurf
+	ret c
+	farcall IsSurfingAllowed
+	ld hl, wStatusFlags1
+	bit BIT_SURF_ALLOWED, [hl]
+	res BIT_SURF_ALLOWED, [hl]
+	ret z
+	call StartSurfing
+	jp LoadSurfingPlayerSpriteGraphics
+
+CanBoardSurf:
+	call IsNextTileShoreOrWater
+	ret c
+	ld hl, TilePairCollisionsWater
+	jp CheckForTilePairCollisions
+
+StartSurfing:
+	call MoveForwardOnSurfboard
+	ld hl, wStatusFlags5
+	set BIT_SCRIPTED_MOVEMENT_STATE, [hl]
+	ld a, 2
+	ld [wWalkBikeSurfState], a
+	jp PlayDefaultMusic
+
 ; indirectly used by SURF in StartMenu_Pokemon.surf
 ItemUseSurfboard:
 	ld a, [wWalkBikeSurfState]
 	ld [wWalkBikeSurfStateCopy], a
 	cp 2 ; is the player already surfing?
 	jr z, .tryToStopSurfing
-; try to Surf
-	call IsNextTileShoreOrWater
+	call CanBoardSurf
 	jp c, SurfingAttemptFailed
-	ld hl, TilePairCollisionsWater
-	call CheckForTilePairCollisions
-	jp c, SurfingAttemptFailed
-; surfing
-	call .makePlayerMoveForward
-	ld hl, wStatusFlags5
-	set BIT_SCRIPTED_MOVEMENT_STATE, [hl]
-	ld a, 2
-	ld [wWalkBikeSurfState], a ; change player state to surfing
-	call PlayDefaultMusic ; play surfing music
+	call StartSurfing
 	ld hl, SurfingGotOnText
 	jp PrintText
 .tryToStopSurfing
@@ -714,7 +741,7 @@ ItemUseSurfboard:
 	ld hl, SurfingNoPlaceToGetOffText
 	jp PrintText
 .stopSurfing
-	call .makePlayerMoveForward
+	call MoveForwardOnSurfboard
 	ld hl, wStatusFlags5
 	set BIT_SCRIPTED_MOVEMENT_STATE, [hl]
 	xor a
@@ -724,7 +751,7 @@ ItemUseSurfboard:
 	call PlayDefaultMusic ; play walking music
 	jp LoadWalkingPlayerSpriteGraphics
 ; uses a simulated button press to make the player move forward
-.makePlayerMoveForward
+MoveForwardOnSurfboard:
 	ld a, [wPlayerDirection] ; direction the player is going
 	bit PLAYER_DIR_BIT_UP, a
 	ld b, PAD_UP

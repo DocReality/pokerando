@@ -47,6 +47,7 @@ HallOfFameResetEventsAndSaveScript:
 	ld [wHallOfFameCurScript], a
 	ld a, PALLET_TOWN
 	ld [wLastBlackoutMap], a
+	ld [wTownBlackoutMap], a
 	farcall SaveGameData
 	ld b, 5
 .delayLoop

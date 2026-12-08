@@ -1,7 +1,8 @@
 MarkTownVisitedAndLoadToggleableObjects::
 	ld a, [wCurMap]
-	cp FIRST_ROUTE_MAP
+	cp NUM_CITY_MAPS
 	jr nc, .notInTown
+	ld [wTownBlackoutMap], a
 	ld c, a
 	ld b, FLAG_SET
 	ld hl, wTownVisitedFlag   ; mark town as visited (for flying)

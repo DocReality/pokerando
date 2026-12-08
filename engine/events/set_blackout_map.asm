@@ -18,6 +18,8 @@ SetLastBlackoutMap:
 .notresthouse
 	ld a, [wLastMap]
 	ld [wLastBlackoutMap], a
+	ld a, $ff ; use this healing location until the next town
+	ld [wTownBlackoutMap], a
 .done
 	pop hl
 	ret

@@ -23,7 +23,7 @@ Route8GateMovePlayerRightScript:
 
 Route8GateDefaultScript:
 	ld a, [wStatusFlags1]
-	bit BIT_GAVE_SAFFRON_GUARDS_DRINK, a
+	bit BIT_SAFFRON_GATES_OPEN, a
 	ret nz
 	ld hl, .PlayerInCoordsArray
 	call ArePlayerCoordsInArray
@@ -32,23 +32,13 @@ Route8GateDefaultScript:
 	ld [wPlayerMovingDirection], a
 	xor a
 	ldh [hJoyHeld], a
-	farcall RemoveGuardDrink
-	ldh a, [hItemToRemoveID]
-	and a
-	jr nz, .have_drink
-	ld a, TEXT_ROUTE8GATE_GUARD_GEE_IM_THIRSTY
+	ld a, TEXT_ROUTE8GATE_GUARD_ROAD_CLOSED
 	ldh [hTextID], a
 	call DisplayTextID
 	call Route8GateMovePlayerRightScript
 	ld a, SCRIPT_ROUTE8GATE_PLAYER_MOVING
 	ld [wRoute8GateCurScript], a
 	ret
-.have_drink
-	ld hl, wStatusFlags1
-	set BIT_GAVE_SAFFRON_GUARDS_DRINK, [hl]
-	ld a, TEXT_ROUTE8GATE_GUARD_GIVE_DRINK
-	ldh [hTextID], a
-	jp DisplayTextID
 
 .PlayerInCoordsArray:
 	dbmapcoord  2,  3
@@ -68,5 +58,4 @@ Route8GatePlayerMovingScript:
 Route8Gate_TextPointers:
 	def_text_pointers
 	dw_const SaffronGateGuardText,             TEXT_ROUTE8GATE_GUARD
-	dw_const SaffronGateGuardGeeImThirstyText, TEXT_ROUTE8GATE_GUARD_GEE_IM_THIRSTY
-	dw_const SaffronGateGuardGiveDrinkText,    TEXT_ROUTE8GATE_GUARD_GIVE_DRINK
+	dw_const SaffronGateGuardRoadClosedText, TEXT_ROUTE8GATE_GUARD_ROAD_CLOSED

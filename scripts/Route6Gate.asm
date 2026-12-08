@@ -12,7 +12,7 @@ Route6Gate_ScriptPointers:
 
 Route6GateDefaultScript:
 	ld a, [wStatusFlags1]
-	bit BIT_GAVE_SAFFRON_GUARDS_DRINK, a
+	bit BIT_SAFFRON_GATES_OPEN, a
 	ret nz
 	ld hl, .PlayerInCoordsArray
 	call ArePlayerCoordsInArray
@@ -21,23 +21,13 @@ Route6GateDefaultScript:
 	ld [wPlayerMovingDirection], a
 	xor a
 	ldh [hJoyHeld], a
-	farcall RemoveGuardDrink
-	ldh a, [hItemToRemoveID]
-	and a
-	jr nz, .have_drink
-	ld a, TEXT_ROUTE6GATE_GUARD_GEE_IM_THIRSTY
+	ld a, TEXT_ROUTE6GATE_GUARD_ROAD_CLOSED
 	ldh [hTextID], a
 	call DisplayTextID
 	call Route6GateMovePlayerDownScript
 	ld a, SCRIPT_ROUTE6GATE_PLAYER_MOVING
 	ld [wRoute6GateCurScript], a
 	ret
-.have_drink
-	ld hl, wStatusFlags1
-	set BIT_GAVE_SAFFRON_GUARDS_DRINK, [hl]
-	ld a, TEXT_ROUTE6GATE_GUARD_GIVE_DRINK
-	ldh [hTextID], a
-	jp DisplayTextID
 
 .PlayerInCoordsArray:
 	dbmapcoord  3,  2
@@ -69,5 +59,4 @@ Route6GateMovePlayerDownScript:
 Route6Gate_TextPointers:
 	def_text_pointers
 	dw_const SaffronGateGuardText,             TEXT_ROUTE6GATE_GUARD
-	dw_const SaffronGateGuardGeeImThirstyText, TEXT_ROUTE6GATE_GUARD_GEE_IM_THIRSTY
-	dw_const SaffronGateGuardGiveDrinkText,    TEXT_ROUTE6GATE_GUARD_GIVE_DRINK
+	dw_const SaffronGateGuardRoadClosedText, TEXT_ROUTE6GATE_GUARD_ROAD_CLOSED

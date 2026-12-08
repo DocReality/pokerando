@@ -18,7 +18,7 @@ Route5GateMovePlayerUpScript:
 
 Route5GateDefaultScript:
 	ld a, [wStatusFlags1]
-	bit BIT_GAVE_SAFFRON_GUARDS_DRINK, a
+	bit BIT_SAFFRON_GATES_OPEN, a
 	ret nz
 	ld hl, .PlayerInCoordsArray
 	call ArePlayerCoordsInArray
@@ -27,23 +27,12 @@ Route5GateDefaultScript:
 	ld [wPlayerMovingDirection], a
 	xor a
 	ldh [hJoyHeld], a
-	farcall RemoveGuardDrink
-	ldh a, [hItemToRemoveID]
-	and a
-	jr nz, .have_drink
-	ld a, TEXT_ROUTE5GATE_GUARD_GEE_IM_THIRSTY
+	ld a, TEXT_ROUTE5GATE_GUARD_ROAD_CLOSED
 	ldh [hTextID], a
 	call DisplayTextID
 	call Route5GateMovePlayerUpScript
 	ld a, SCRIPT_ROUTE5GATE_PLAYER_MOVING
 	ld [wRoute5GateCurScript], a
-	ret
-.have_drink
-	ld a, TEXT_ROUTE5GATE_GUARD_GIVE_DRINK
-	ldh [hTextID], a
-	call DisplayTextID
-	ld hl, wStatusFlags1
-	set BIT_GAVE_SAFFRON_GUARDS_DRINK, [hl]
 	ret
 
 .PlayerInCoordsArray:
@@ -64,47 +53,23 @@ Route5GatePlayerMovingScript:
 Route5Gate_TextPointers:
 	def_text_pointers
 	dw_const SaffronGateGuardText,             TEXT_ROUTE5GATE_GUARD
-	dw_const SaffronGateGuardGeeImThirstyText, TEXT_ROUTE5GATE_GUARD_GEE_IM_THIRSTY
-	dw_const SaffronGateGuardGiveDrinkText,    TEXT_ROUTE5GATE_GUARD_GIVE_DRINK
+	dw_const SaffronGateGuardRoadClosedText, TEXT_ROUTE5GATE_GUARD_ROAD_CLOSED
 
 SaffronGateGuardText:
 	text_asm
 	ld a, [wStatusFlags1]
-	bit BIT_GAVE_SAFFRON_GUARDS_DRINK, a
-	jr nz, .thanks_for_drink
-	farcall RemoveGuardDrink
-	ldh a, [hItemToRemoveID]
-	and a
-	jr nz, .have_drink
-	ld hl, SaffronGateGuardGeeImThirstyText
-	call PrintText
-	call Route5GateMovePlayerUpScript
-	ld a, SCRIPT_ROUTE5GATE_PLAYER_MOVING
-	ld [wRoute5GateCurScript], a
-	jp TextScriptEnd
-
-.have_drink
-	ld hl, SaffronGateGuardGiveDrinkText
-	call PrintText
-	ld hl, wStatusFlags1
-	set BIT_GAVE_SAFFRON_GUARDS_DRINK, [hl]
-	jp TextScriptEnd
-
-.thanks_for_drink
-	ld hl, SaffronGateGuardThanksForTheDrinkText
+	bit BIT_SAFFRON_GATES_OPEN, a
+	ld hl, SaffronGateGuardRoadClosedText
+	jr z, .print
+	ld hl, SaffronGateGuardWelcomeText
+.print
 	call PrintText
 	jp TextScriptEnd
 
-SaffronGateGuardGeeImThirstyText:
-	text_far _SaffronGateGuardGeeImThirstyText
+SaffronGateGuardRoadClosedText:
+	text_far _SaffronGateGuardRoadClosedText
 	text_end
 
-SaffronGateGuardGiveDrinkText:
-	text_far _SaffronGateGuardImParchedText
-	sound_get_key_item
-	text_far _SaffronGateGuardYouCanGoOnThroughText
-	text_end
-
-SaffronGateGuardThanksForTheDrinkText:
-	text_far _SaffronGateGuardThanksForTheDrinkText
+SaffronGateGuardWelcomeText:
+	text_far _SaffronGateGuardWelcomeText
 	text_end

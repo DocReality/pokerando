@@ -71,7 +71,7 @@ DEF NUM_BADGES EQU const_value
 	const BIT_GOT_OLD_ROD               ; 3
 	const BIT_GOT_GOOD_ROD              ; 4
 	const BIT_GOT_SUPER_ROD             ; 5
-	const BIT_GAVE_SAFFRON_GUARDS_DRINK ; 6
+	const BIT_SAFFRON_GATES_OPEN ; 6
 	const BIT_UNUSED_CARD_KEY           ; 7
 
 ; wStatusFlags2

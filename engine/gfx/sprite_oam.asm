@@ -129,10 +129,11 @@ PrepareOAMData::
 	ldh a, [hSpritePriority]
 	or [hl]
 .skipPriority
-	inc hl
+	and $f0 ; strip pseudo-flags from the CGB palette index
 	ld [de], a
 	inc e
-	bit BIT_END_OF_OAM_DATA, a
+	bit BIT_END_OF_OAM_DATA, [hl]
+	inc hl
 	jr z, .tileLoop
 
 	ld a, e

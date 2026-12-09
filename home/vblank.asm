@@ -32,6 +32,12 @@ VBlank::
 	ld [rROMB], a
 	call PrepareOAMData
 
+	ld a, [wOnCGB]
+	and a
+	jr z, .palettesReady
+	call CheckCGBPalettesForShades
+.palettesReady
+
 	; VBlank-sensitive operations end.
 
 	call Random

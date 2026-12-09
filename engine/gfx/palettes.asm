@@ -392,6 +392,9 @@ SendSGBPacket:
 LoadSGB:
 	xor a
 	ld [wOnSGB], a
+	ld a, [wOnCGB]
+	and a
+	ret nz
 	call CheckSGB
 	ret nc
 	ld a, 1
@@ -639,3 +642,133 @@ INCLUDE "data/pokemon/palettes.asm"
 INCLUDE "data/sgb/sgb_palettes.asm"
 
 INCLUDE "data/sgb/sgb_border.asm"
+
+; In native color mode the game supplies the boot palette. The first set
+; is also the fallback when no startup shortcut is held.
+SelectStartupCGBPalette::
+	call ReadJoypad
+	ldh a, [hJoyInput]
+	and PAD_CTRL_PAD | PAD_A | PAD_B
+	ld b, a
+	ld c, 0
+	ld hl, .keys
+.loop
+	ld a, [hli]
+	and a
+	jr z, .default
+	cp b
+	jr z, .selected
+	inc c
+	inc c
+	inc c
+	jr .loop
+.default
+	ld c, 0
+.selected
+	ld a, c
+	ldh [hCGBColorSet], a
+	jr LoadCGBPalettesForShades
+.keys
+	db PAD_UP | PAD_B
+	db PAD_UP
+	db PAD_UP | PAD_A
+	db PAD_DOWN
+	db PAD_DOWN | PAD_A
+	db PAD_DOWN | PAD_B
+	db PAD_LEFT
+	db PAD_LEFT | PAD_A
+	db PAD_LEFT | PAD_B
+	db PAD_RIGHT
+	db PAD_RIGHT | PAD_A
+	db PAD_RIGHT | PAD_B
+	db 0
+
+LoadCGBPalettesForShades::
+	ld a, $80
+	ldh [rBGPI], a
+	ldh a, [rBGP]
+	ldh [hLastCGBBGP], a
+	ld b, 0
+	call .selectPalette
+	ld c, LOW(rBGPD)
+	call .writePalette
+	ld a, $80
+	ldh [rOBPI], a
+	ldh a, [rOBP0]
+	ldh [hLastCGBOBP0], a
+	ld b, 1
+	call .selectPalette
+	ld c, LOW(rOBPD)
+	call .writePalette
+	ldh a, [rOBP1]
+	ldh [hLastCGBOBP1], a
+	ld b, 2
+	call .selectPalette
+	; Auto-increment has advanced to object palette 1.
+.writePalette
+	ld b, a
+FOR shade, 4
+	ld a, b
+	and 3
+	add a
+	ld l, a
+	ld h, 0
+	add hl, de
+.waitForAccess{d:shade}
+	ldh a, [rSTAT]
+	and 2
+	jr nz, .waitForAccess{d:shade}
+	ld a, [hli]
+	ldh [c], a
+	ld a, [hl]
+	ldh [c], a
+	rrc b
+	rrc b
+ENDR
+	ret
+
+.selectPalette
+	push af
+	ldh a, [hCGBColorSet]
+	add b
+	ld e, a
+	ld d, 0
+	ld hl, CGBStartupPaletteSets
+	add hl, de
+	ld e, [hl]
+	ld hl, CGBStartupColors
+	add hl, de
+	ld d, h
+	ld e, l
+	pop af
+	ret
+
+CGBStartupPaletteSets:
+; Background, OBP0, OBP1 offsets into CGBStartupColors.
+	db 8, 0, 0 ; Dark Brown
+	db 0, 0, 0 ; Brown
+	db 32, 24, 88 ; Red
+	db 56, 56, 56 ; Pastel Mix
+	db 72, 72, 72 ; Orange
+	db 48, 88, 24 ; Yellow
+	db 88, 32, 24 ; Blue
+	db 16, 32, 0 ; Dark Blue
+	db 40, 40, 40 ; Grayscale
+	db 64, 64, 64 ; Green
+	db 96, 32, 32 ; Dark Green
+	db 80, 80, 80 ; Inverted
+
+CGBStartupColors:
+	dw $7FFF, $32BF, $00D0, $0000
+	dw $639F, $4279, $15B0, $04CB
+	dw $7FFF, $6E31, $454A, $0000
+	dw $7FFF, $1BEF, $0200, $0000
+	dw $7FFF, $421F, $1CF2, $0000
+	dw $7FFF, $5294, $294A, $0000
+	dw $7FFF, $03FF, $012F, $0000
+	dw $53FF, $4A5F, $7E52, $0000
+	dw $7FFF, $03EA, $011F, $0000
+	dw $7FFF, $03FF, $001F, $0000
+	dw $0000, $4200, $037F, $7FFF
+	dw $7FFF, $7E8C, $7C00, $0000
+	dw $7FFF, $1BEF, $6180, $0000

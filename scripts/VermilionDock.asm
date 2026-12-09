@@ -156,10 +156,10 @@ VermilionDock_EmitSmokePuff:
 
 VermilionDockOAMBlock:
 ; tile ID, attributes
-	db $fc, OAM_PAL1
-	db $fd, OAM_PAL1
-	db $fe, OAM_PAL1
-	db $ff, OAM_PAL1
+	db $fc, OBJ_PAL1
+	db $fd, OBJ_PAL1
+	db $fe, OBJ_PAL1
+	db $ff, OBJ_PAL1
 
 VermilionDock_SyncScrollWithLY:
 	ld h, d

@@ -10,6 +10,24 @@ INCLUDE "home/lcd.asm"
 INCLUDE "home/clear_sprites.asm"
 INCLUDE "home/copy.asm"
 
+; Palette registers still hold the original shade mappings in CGB mode.
+; Skip the bank switch on frames where all three mappings are unchanged.
+CheckCGBPalettesForShades:
+	ld hl, hLastCGBBGP
+	ldh a, [rBGP]
+	cp [hl]
+	jr nz, .changed
+	inc hl
+	ldh a, [rOBP0]
+	cp [hl]
+	jr nz, .changed
+	inc hl
+	ldh a, [rOBP1]
+	cp [hl]
+	ret z
+.changed
+	farjp LoadCGBPalettesForShades
+
 
 SECTION "Home", ROM0
 

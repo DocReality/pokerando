@@ -101,7 +101,7 @@ InitCutAnimOAM:
 	call WriteCutOrBoulderDustAnimationOAMBlock
 	ld hl, wShadowOAMSprite36Attributes
 	ld de, OBJ_SIZE
-	ld a, OAM_XFLIP | OAM_PAL1
+	ld a, OAM_XFLIP | OBJ_PAL1
 	ld c, e
 .loop
 	ld [hl], a
@@ -124,10 +124,10 @@ WriteCutOrBoulderDustAnimationOAMBlock:
 
 .OAMBlock:
 ; tile ID, attributes
-	db $fc, OAM_PAL1
-	db $fd, OAM_PAL1
-	db $fe, OAM_PAL1
-	db $ff, OAM_PAL1
+	db $fc, OBJ_PAL1
+	db $fd, OBJ_PAL1
+	db $fe, OBJ_PAL1
+	db $ff, OBJ_PAL1
 
 GetCutOrBoulderDustAnimationOffsets:
 	ld hl, wSpritePlayerStateData1YPixels

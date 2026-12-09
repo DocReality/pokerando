@@ -74,7 +74,7 @@ CopyMonPicFromBGToSpriteVRAM:
 	ld [hli], a
 	ld a, d
 	ld [hli], a
-	ld a, OAM_PAL1
+	ld a, OBJ_PAL1
 	ld [hli], a
 	inc d
 	dec c

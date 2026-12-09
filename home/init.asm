@@ -30,6 +30,8 @@ Init::
 
 	ld sp, wStack
 
+	ld a, [wOnCGB]
+	ld d, a
 	ld hl, STARTOF(WRAM0)
 	ld bc, SIZEOF(WRAM0)
 .loop
@@ -40,12 +42,27 @@ Init::
 	or c
 	jr nz, .loop
 
+	ld a, d
+	ld [wOnCGB], a
+	and a
+	jr z, .clearTiles
+	ld a, 1
+	ldh [rVBK], a
+	call ClearVram ; clear CGB tile attributes on cold and soft reset
+	xor a
+	ldh [rVBK], a
+.clearTiles
 	call ClearVram
 
 	ld hl, STARTOF(HRAM)
 	ld bc, SIZEOF(HRAM)
 	call FillMemory
 
+	ld a, [wOnCGB]
+	and a
+	jr z, .palettesReady
+	farcall SelectStartupCGBPalette
+.palettesReady
 	call ClearSprites
 
 	ld a, BANK(WriteDMACodeToHRAM)

@@ -73,7 +73,7 @@ LedgeHoppingShadowEnd:
 
 LedgeHoppingShadowOAMBlock:
 ; tile ID, attributes
-	db $ff, OAM_PAL1
+	db $ff, OBJ_PAL1
 	db $ff, OAM_XFLIP
 	db $ff, OAM_YFLIP
 	db $ff, OAM_XFLIP | OAM_YFLIP

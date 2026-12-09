@@ -397,6 +397,10 @@ hJoyInput:: db
 
 hDisableJoypadPolling:: db
 
-	ds 5
+hLastCGBBGP:: db
+hLastCGBOBP0:: db
+hLastCGBOBP1:: db
+hCGBColorSet:: db ; offset in CGBStartupPaletteSets
+	ds 1
 
 ENDSECTION

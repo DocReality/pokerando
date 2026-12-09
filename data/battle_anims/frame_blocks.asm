@@ -605,7 +605,7 @@ FrameBlock33:
 
 FrameBlock34:
 	db 1 ; #
-	dbsprite  0, 20,  0,  0, $00, OAM_PAL1
+	dbsprite  0, 20,  0,  0, $00, OBJ_PAL1
 
 FrameBlock35:
 	db 6 ; #

@@ -123,12 +123,7 @@ DisplayTitleScreen:
 	call LoadScreenTilesFromBuffer2
 	call EnableLCD
 
-IF DEF(_RED)
 	ld a, STARTER1 ; which Pokemon to show first on the title screen
-ENDC
-IF DEF(_BLUE)
-	ld a, STARTER2 ; which Pokemon to show first on the title screen
-ENDC
 	ld [wTitleMonSpecies], a
 	call LoadTitleMonSprite
 
@@ -258,11 +253,6 @@ ENDC
 	and PAD_UP | PAD_SELECT | PAD_B
 	cp PAD_UP | PAD_SELECT | PAD_B
 	jp z, .doClearSaveDialogue
-IF DEF(_DEBUG)
-	ld a, b
-	bit B_PAD_SELECT, a
-	jp nz, DebugMenu
-ENDC
 	jp MainMenu
 
 .doClearSaveDialogue
@@ -403,12 +393,7 @@ PrintGameVersionOnTitleScreen:
 
 ; these point to special tiles specifically loaded for that purpose and are not usual text
 VersionOnTitleScreenText:
-IF DEF(_RED)
 	db $60,$61,$7F,$65,$66,$67,$68,$69,"@" ; "Red Version"
-ENDC
-IF DEF(_BLUE)
-	db $61,$62,$63,$64,$65,$66,$67,$68,"@" ; "Blue Version"
-ENDC
 
 DebugNewGamePlayerName:
 	db "NINTEN@"

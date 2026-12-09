@@ -1,8 +1,6 @@
 # Instructions
 
-These instructions explain how to set up the tools required to build **pokered**, including [**rgbds**](https://github.com/gbdev/rgbds), which assembles the source files into a ROM.
-
-If you run into trouble, ask for help on IRC or Discord (see [README.md](README.md)).
+These instructions explain how to set up the tools required to build **pokerando**, including [**rgbds**](https://github.com/gbdev/rgbds), which assembles the source files into a ROM.
 
 
 ## Windows 10, 11, or newer
@@ -15,9 +13,9 @@ Update WSL's software before continuing. If you chose Debian, Ubuntu, or another
 apt-get update && apt-get upgrade
 ```
 
-WSL has its own file system that's not accessible from Windows, but Windows files *are* accessible from WSL. So you're going to want to install pokered within Windows. You'll have to change the **current working directory** every time you open WSL.
+WSL has its own file system that's not accessible from Windows, but Windows files *are* accessible from WSL. So you're going to want to install pokerando within Windows. You'll have to change the **current working directory** every time you open WSL.
 
-For example, if you want to store pokered in **C:\Users\\*\<user>*\Desktop**, enter this command:
+For example, if you want to store pokerando in **C:\Users\\*\<user>*\Desktop**, enter this command:
 
 ```bash
 cd /mnt/c/Users/<user>/Desktop
@@ -48,9 +46,9 @@ Then follow the [**rgbds** install instructions](https://rgbds.gbdev.io/install#
 
 Now open the **Cygwin terminal** and enter the following commands.
 
-Cygwin has its own file system that's within Windows, at **C:\cygwin64\home\\*\<user>***. If you don't want to store pokered there, you'll have to change the **current working directory** every time you open Cygwin.
+Cygwin has its own file system that's within Windows, at **C:\cygwin64\home\\*\<user>***. If you don't want to store pokerando there, you'll have to change the **current working directory** every time you open Cygwin.
 
-For example, if you want to store pokered in **C:\Users\\*\<user>*\Desktop**:
+For example, if you want to store pokerando in **C:\Users\\*\<user>*\Desktop**:
 
 ```bash
 cd /cygdrive/c/Users/<user>/Desktop
@@ -58,7 +56,7 @@ cd /cygdrive/c/Users/<user>/Desktop
 
 (The Windows `C:\` drive is called `/cygdrive/c/` in Cygwin. Replace *\<user>* in the example path with your username.)
 
-Now you're ready to [build **pokered**](#build-pokered).
+Now you're ready to [build **pokerando**](#build-pokerando).
 
 
 ## macOS
@@ -69,7 +67,7 @@ Open **Terminal** and prepare to enter commands.
 
 Then follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#pre-built) for macOS to install **rgbds 1.0.4**.
 
-Now you're ready to [build **pokered**](#build-pokered).
+Now you're ready to [build **pokerando**](#build-pokerando).
 
 
 ## Linux
@@ -78,7 +76,7 @@ Open **Terminal** and enter the following commands, depending on which distro yo
 
 ### Debian or Ubuntu
 
-To install the software required for **pokered**:
+To install the software required for **pokerando**:
 
 ```bash
 sudo apt-get install make gcc git
@@ -88,7 +86,7 @@ Then follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#building
 
 ### OpenSUSE
 
-To install the software required for **pokered**:
+To install the software required for **pokerando**:
 
 ```bash
 sudo zypper install make gcc git
@@ -98,7 +96,7 @@ Then follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#building
 
 ### Arch Linux
 
-To install the software required for **pokered**:
+To install the software required for **pokerando**:
 
 ```bash
 sudo pacman -S make gcc git rgbds
@@ -108,7 +106,7 @@ If you want to compile and install **rgbds** yourself instead, then follow the [
 
 ### Termux
 
-To install the software required for **pokered**:
+To install the software required for **pokerando**:
 
 ```bash
 pkg install make clang git sed
@@ -133,19 +131,19 @@ If your distro is not listed here, try to find the required software in its repo
 
 If `rgbds` is not available, you'll need to follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#building-from-source) to build **rgbds 1.0.4** from source.
 
-Now you're ready to [build **pokered**](#build-pokered).
+Now you're ready to [build **pokerando**](#build-pokerando).
 
 
-## Build pokered
+## Build pokerando
 
-To download the **pokered** source files:
+To download the **pokerando** source files:
 
 ```bash
-git clone https://github.com/pret/pokered
-cd pokered
+git clone https://github.com/DocReality/pokerando
+cd pokerando
 ```
 
-To build **pokered.gbc** and **pokeblue.gbc**:
+To build **pokered.gbc**:
 
 ```bash
 make
@@ -153,7 +151,7 @@ make
 
 ### Build with a local rgbds version
 
-If you have different projects that require different versions of `rgbds`, it might not be convenient to install rgbds 1.0.4 globally. Instead, you can put its files in a directory within pokered, such as `pokered/rgbds-1.0.4/`. Then specify it when you run `make`:
+If you have different projects that require different versions of `rgbds`, it might not be convenient to install rgbds 1.0.4 globally. Instead, you can put its files in a directory within pokerando, such as `pokerando/rgbds-1.0.4/`. Then specify it when you run `make`:
 
 ```bash
 make RGBDS=rgbds-1.0.4/
